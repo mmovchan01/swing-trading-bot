@@ -44,3 +44,18 @@ python -m swingbot.search edge-search --out reports/edge-search-final
 
 - Спека: [`docs/spec/swing-v1/`](docs/spec/swing-v1/)
 - Разбор: [`reports/edge-search/README.md`](reports/edge-search/README.md)
+
+## Честный универсум и макро (v2)
+
+993 бумаги с **делистингами** (Lehman, AMR и 706 других) × point-in-time
+состав S&P 500 + VIX и ставки. 28 конфигураций, n_trials = 28.
+
+Итог: **edge не найден**. Momentum на выживших бумагах давал +0.84, на
+честном универсуме — -0.25. Лучший результат (H1 trend, +0.62) даёт
+DSR 0.058 — 94% вероятности, что это случайность.
+
+```bash
+python -m swingbot.staged_search --out reports/edge-search-v2
+```
+
+Разбор: [`reports/edge-search-v2/README.md`](reports/edge-search-v2/README.md)

@@ -88,8 +88,10 @@ def synthetic_stand(n_assets: int = 12, years: int = 6, seed: int = 7) -> pd.Dat
 
 
 def _rebalance_mask(index: pd.DatetimeIndex, every: int) -> pd.Series:
+    """Первый день окна — ребаланс, иначе стартовая аллокация теряется."""
     mask = pd.Series(False, index=index)
     mask.iloc[::every] = True
+    mask.iloc[0] = True
     return mask
 
 

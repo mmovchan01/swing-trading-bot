@@ -90,3 +90,15 @@ def test_desplit_keeps_normal_returns():
                          index=pd.bdate_range("2010-01-04", periods=4))
     out = desplit_panel(panel)
     pd.testing.assert_frame_equal(out, panel)
+
+
+def test_load_wide_handles_reverse_chronological_csv(tmp_path):
+    """QSTK и подобные датасеты хранят строки от новых к старым."""
+    dates = pd.bdate_range("2010-01-04", periods=300)
+    closes = np.linspace(10, 20, 300)
+    df = pd.DataFrame({"Date": dates[::-1], "Close": closes[::-1]})
+    df.to_csv(tmp_path / "REV.csv", index=False)
+    panel = load_wide(tmp_path, min_days=200)
+    assert panel.index.is_monotonic_increasing
+    assert panel["REV"].iloc[0] == pytest.approx(10.0)
+    assert panel["REV"].iloc[-1] == pytest.approx(20.0)

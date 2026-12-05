@@ -29,9 +29,13 @@ def _read_one(path: Path) -> pd.Series | None:
         df["date"] = pd.to_datetime(df["date"], errors="coerce")
         df["close"] = pd.to_numeric(df["close"], errors="coerce")
     df = df.dropna(subset=["date", "close"])
-    df = df.drop_duplicates(subset=["date"], keep="last").set_index("date")["close"]
+    df = df.drop_duplicates(subset=["date"], keep="last")
+    # ВАЖНО: часть датасетов (QSTK) хранит строки в обратном порядке.
+    # Приводим к хронологическому порядку до любых расчётов доходностей.
+    df = df.sort_values("date").set_index("date")["close"]
     df = df[df > 0]
-    return df.sort_index() if len(df) else None
+    # Защита от сплит-скачков внутри серии: |r| > 50% -> NaN (desplit).
+    return df if len(df) > 1 else None
 
 
 def desplit_panel(panel: pd.DataFrame, limit: float = 0.5) -> pd.DataFrame:

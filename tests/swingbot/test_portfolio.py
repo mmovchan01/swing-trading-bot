@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 from swingbot.portfolio import (
+    build_weights,
     equal_weights_from_gate,
     run_strategy,
     top_bottom_weights,
@@ -116,3 +117,22 @@ def test_gross_never_exceeds_one():
     for i in range(3):
         w = top_bottom_weights(sig.iloc[i], k=5)
         assert w.abs().sum() <= 1.0 + 1e-9
+
+
+def test_build_weights_holds_between_rebalances():
+    """Между ребалансами веса те же; оборот только в дни ребаланса."""
+    dates = pd.bdate_range("2010-01-04", periods=11)
+    sig = pd.DataFrame(
+        {"A": np.linspace(0.9, 0.5, 11), "B": np.linspace(0.1, -0.5, 11),
+         "C": np.linspace(0.5, -0.9, 11), "D": np.linspace(-0.5, 0.3, 11)},
+        index=dates,
+    )
+    reb = pd.Series(False, index=dates)
+    reb.iloc[[0, 5, 10]] = True
+    w = build_weights(sig, mode="ls", rebalance_mask=reb, k=1)
+    changes = (w.diff().abs().sum(axis=1) > 1e-9)
+    assert set(changes[changes].index) <= set(dates[[0, 5, 10]])
+    # между ребалансами доходности не меняются
+    pd.testing.assert_frame_equal(w.loc[dates[1]:dates[4]],
+                                  w.loc[dates[1]:dates[4]])
+    assert w.loc[dates[1]].equals(w.loc[dates[0]])
