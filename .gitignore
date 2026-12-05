@@ -7,3 +7,5 @@
 # ОС и редакторы
 .DS_Store
 *.log
+reports/**/equity.png
+reports/**/*.csv
