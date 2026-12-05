@@ -1,0 +1,9 @@
+# Изолированные рабочие копии для параллельных агентов
+.worktrees/
+
+# Локальные настройки Claude Code
+.claude/settings.local.json
+
+# ОС и редакторы
+.DS_Store
+*.log
