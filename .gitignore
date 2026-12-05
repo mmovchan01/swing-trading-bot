@@ -9,3 +9,4 @@
 *.log
 reports/**/equity.png
 reports/**/*.csv
+reports/**/*.csv

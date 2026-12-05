@@ -30,3 +30,17 @@ python -m swingbot.cli run --provider stooq --tickers SPY,QQQ,IWM,EEM,EFA,GLD,TL
 - Результаты первого прогона и разбор: [`reports/README.md`](reports/README.md)
 - Данные: `data/real/` — 13 ETF из публичных GitHub-датасетов (1993–2022);
   свежие данные — через провайдер stooq локально.
+
+## Поиск edge (v1)
+
+5 гипотез × 2 стенда × 3 периода с evidence boundary и честным DSR.
+Итог: **edge не найден**, но артефакты (плечевые ETF, реверс-сплиты,
+survivorship) найдены и убраны.
+
+```bash
+python -m pytest tests/swingbot -q            # 138 тестов
+python -m swingbot.search edge-search --out reports/edge-search-final
+```
+
+- Спека: [`docs/spec/swing-v1/`](docs/spec/swing-v1/)
+- Разбор: [`reports/edge-search/README.md`](reports/edge-search/README.md)
