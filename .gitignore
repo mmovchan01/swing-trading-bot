@@ -1,0 +1,21 @@
+# Изолированные рабочие копии для параллельных агентов
+.worktrees/
+
+# Локальные настройки Claude Code
+.claude/settings.local.json
+
+# ОС и редакторы
+.DS_Store
+*.log
+reports/**/equity.png
+reports/**/*.csv
+reports/**/*.csv
+
+# Кэши Python
+__pycache__/
+*.pyc
+
+# Тяжёлые датасеты (скачиваются скриптами, не в git)
+data/qstk/
+data/us_stocks/
+data/etf_wide/
